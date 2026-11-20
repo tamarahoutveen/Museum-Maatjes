@@ -1,0 +1,63 @@
+.primary-button,
+.secondary-button,
+.outline-button,
+.alternative-button {
+    border: none;
+    padding: 18px 30px;
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    outline: none;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+}
+
+.primary-button {
+    background: var(--secondary-text-color);
+    color: var(--main-white);
+}
+
+.primary-button:hover {
+    background: #4937D2;
+}
+
+.secondary-button {
+    background: var(--main-text-color);
+    color: var(--main-white);
+}
+
+.secondary-button:hover {
+    background: #393937;
+}
+
+.outline-button {
+    background: transparent;
+    color: var(--secondary-text-color);
+    box-shadow: inset 0 0 0 3px var(--secondary-text-color);
+}
+
+.outline-button:hover {
+    background: var(--secondary-text-color);
+    color: var(--main-white);
+}
+
+.alternative-button {
+    background: var(--secondary-color);
+    color: var(--main-white);
+}
+.alternative-button:hover {
+    background: var(--primary-color);
+}
+
+.button-shadow {
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.4);
+}
+
+button:disabled,
+button:disabled:hover{
+    background: #c6c6c6;
+    color: #7a7a7a;
+    cursor: not-allowed;
+    box-shadow: none;
+}

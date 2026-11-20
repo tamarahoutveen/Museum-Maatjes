@@ -1,14 +1,113 @@
-/*algemene styling*/
+/*////////////////////////
+    Table of Contents
+    1. Global Styles
+    2. Typography
+    3. Layout
+        3.1 Reusables
+        3.2 Other
+    4. Areas
+        4.1 Header
+        4.2 Introduction
+        etc.
+    5. Media Queries
+////////////////////////*/
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Quicksand:wght@300..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    --main-bg-color: #E5E5E5;
+    --main-white: #FFFFFF;
+    --main-text-color: #1D1D1B;
+    --secondary-text-color: #332982;
+    --primary-color: #64BED6;
+    --secondary-color: #68C39A;
+    --success-color: #51B88A;
+    --fail-color: #E27274;
+    --color-variation1: #F497AF;
+    --color-variation2: #CFADD2;
+    --accent-color: #E3AF11;
+}
+
+body {
+    font-family: "Nunito Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    color: var(--main-text-color);
+    font-size: 14px;
+    line-height: 1.4;
+    background: var(--main-bg-color);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+#root{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ------------------------------- 2. Typography ----------------------------------- */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--secondary-text-color);
+    font-family: "Quicksand", sans-serif;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: 2.125rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+
+
+a {
+    text-decoration: none;
+}
+
+/* ------------------------------- 3. Layout --------------------------------------- */
+
+/* --------------- 3.1 Reusables ----------------------- */
+.inner-container {
+    width: 100%;
+    padding: 0px 20px;
+}
+
+/* ------------------------------- 5. Media Queries -------------------------------- */
+
+@media screen and (min-width: 768px) {
+    /*layout kleine tablets*/
+    body {
+        font-size: 15px;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    /*layout desktop*/
+    .inner-container {
+        max-width: 1200px;
+    }
+
+    body {
+        font-size: 16px;
+    }
 }
