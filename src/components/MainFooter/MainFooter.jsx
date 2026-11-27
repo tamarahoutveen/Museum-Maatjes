@@ -4,6 +4,7 @@ import MuseumMaatjesLogo from '../../assets/logos/museummaatjes-logo-light.svg?r
 import FacebookIcon from '../../assets/icons/facebook-icon.svg?react';
 import InstagramIcon from '../../assets/icons/instagram-icon.svg?react';
 import TiktokIcon from '../../assets/icons/tiktok-icon.svg?react';
+import {NavLink} from 'react-router-dom';
 
 function MainFooter() {
     return (
@@ -32,10 +33,9 @@ function MainFooter() {
                             </li>
                         </ul>
                     </div>
-
-                    <a href="/" className="footer-logo">
+                        <NavLink to="/" className="footer-logo">
                         <MuseumMaatjesLogo />
-                    </a>
+                        </NavLink>
                 </div>
             </div>
 
@@ -43,10 +43,10 @@ function MainFooter() {
                 <div className="inner-container">
                     <nav className="footer-nav">
                         <ul>
-                            <li><a href="/contact">Contact</a></li>
-                            <li><a href="/over-ons">Over ons</a></li>
-                            <li><a href="/privacy">Privacy</a></li>
-                            <li><a href="/cookies">Cookies</a></li>
+                            <li><NavLink to="/contact">Contact</NavLink></li>
+                            <li><NavLink to="/over-ons">Over ons</NavLink></li>
+                            <li><NavLink to="/privacy">Privacy</NavLink></li>
+                            <li><NavLink to="/cookies">Cookies</NavLink></li>
                         </ul>
                     </nav>
 

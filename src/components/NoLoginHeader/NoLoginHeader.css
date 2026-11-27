@@ -1,0 +1,121 @@
+/* ------------------------------- Media Queries -------------------------------- */
+
+.home-header-nologin {
+    background: linear-gradient(
+            to bottom,
+            rgba(51, 41, 130, 1.0),
+            rgba(51, 41, 130, 0.1)
+    ),
+    url('../../assets/images/home-foto.jpg') no-repeat center center fixed;
+    background-size: cover;
+    padding: 20px 0 145px 0;
+    width: 100%;
+    color: var(--main-white);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.home-header-nologin .inner-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.home-header-nologin .header-hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    max-width: 600px;
+    text-align: center;
+    padding-top: 145px;
+}
+
+.header-hero-content h1 {
+    color: var(--main-white);
+    font-size: 3rem;
+    margin: 0;
+}
+
+.header-hero-content h1::after {
+    content: "";
+}
+
+.header-hero-content .hero-text {
+    font-size: 1.25rem;
+}
+
+.home-nav {
+    background: var(--main-white);
+    width: 100vw;
+    margin-top: -20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 20px;
+}
+
+.home-nav svg {
+    height: 40px;
+    width: auto;
+}
+
+.home-nav-links {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+/*Nav*/
+
+.site-header nav ul {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.site-header nav ul li {
+    list-style: none;
+
+}
+
+.site-header nav ul li a {
+    color: var(--main-text-color);
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+/* ------------------------------- Media Queries -------------------------------- */
+
+@media screen and (min-width: 992px) {
+    /*layout desktop*/
+    .home-nav {
+        background: var(--main-white);
+        max-width: 1200px;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 40px;
+        border-radius: 60px;
+        margin-top: 30px;
+    }
+
+    .home-nav-links {
+        gap: 40px;
+    }
+
+    .home-nav svg {
+        height: 50px;
+    }
+}

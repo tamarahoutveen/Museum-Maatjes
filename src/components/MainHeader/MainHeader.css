@@ -8,9 +8,7 @@
     align-items: center;
     padding:25px 40px;
     border-radius:60px;
-    z-index: 99;
-    position: absolute;
-    top:30px;
+    margin-top:30px;
 }
 .site-logo > svg{
     height:50px;

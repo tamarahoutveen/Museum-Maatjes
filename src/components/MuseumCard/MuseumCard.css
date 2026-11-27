@@ -1,0 +1,16 @@
+.museum-card {
+    flex-basis: 285px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: var(--main-white);
+    border-radius: 10px;
+}
+.museum-card-header {
+    background: var(--color-variation1);
+    border-radius: 10px 10px 0 0;
+    padding: 20px 15px;
+}
+.museum-card-body {
+    padding:20px;
+}

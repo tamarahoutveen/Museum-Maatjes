@@ -1,0 +1,29 @@
+.review-block {
+    background: var(--main-white);
+    padding: 30px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap:8px;
+    flex-basis:380px;
+}
+.review-block-header{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+.review-block h3{
+    font-size: 1.6rem;
+}
+.review-image{
+    width:50px;
+    aspect-ratio: 1 / 1;
+    display: inline-block;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.review-content{
+    font-size:0.9rem;
+}

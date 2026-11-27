@@ -1,0 +1,33 @@
+.howitworks-block{
+    background: var(--main-white);
+    padding:30px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+    flex-basis:380px;
+}
+.howitworks-number{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Quicksand", sans-serif;
+    font-size: 2.3rem;
+    font-weight: bold;
+    line-height: 1;
+    width:60px;
+    height:60px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    color: var(--main-white);
+    background: var(--primary-color);
+}
+.howitworks-block:nth-of-type(2) .howitworks-number {
+    background: var(--secondary-color);
+}
+.howitworks-block:nth-of-type(3) .howitworks-number {
+    background: var(--color-variation2);
+}

@@ -1,0 +1,62 @@
+
+.review-section {
+    width: 100%;
+    background: var(--secondary-color);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.howitworks-steps,
+.reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.howitworks-section .inner-container,
+.review-section .inner-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+}
+
+section h2 {
+    font-size: 2rem;
+    position: relative;
+    width: fit-content;
+    margin-bottom:16px;
+}
+
+section h2::after {
+    content: url("../../assets/icons/wave-icon.svg");
+    display: block;
+    width: 60px;
+    height: 11px;
+    position: absolute;
+    left: calc(50% - 30px);
+    bottom: 5px;
+}
+.review-section h2{
+    color: var(--main-white);
+}
+.review-section h2::after {
+    /*filtert icon kleur naar paars*/
+    filter: brightness(0) saturate(100%) invert(18%) sepia(51%) saturate(2677%) hue-rotate(234deg) brightness(93%) contrast(96%);
+}
+
+@media screen and (min-width: 768px) {
+    /* tablet layout*/
+    .howitworks-steps,
+    .reviews {
+        flex-direction: row;
+        gap: 30px;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    /*layout desktop*/
+
+
+}

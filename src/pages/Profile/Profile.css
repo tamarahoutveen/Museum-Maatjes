@@ -1,0 +1,59 @@
+.profile-page {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    padding:60px 0 100px 0;
+}
+
+.page-header {
+
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.profile-form-main,
+.profile-form-photo {
+    flex-basis: 50%;
+}
+.profile-form-main{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+form label {
+    font-size: 1.1rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+    color: var(--secondary-text-color);
+    display: block;
+}
+
+form input[type="date"],
+form input[type="text"],
+form input[type="password"] {
+    border: 2px solid var(--main-white);
+    outline: none;
+    padding: 10px 15px;
+    font-family: 'Nunito Sans', sans-serif;
+    border-radius: 6px;
+    color: var(--input-field-color);
+    width: 100%;
+}
+
+form input:focus {
+    border-color: var(--primary-color);
+    color: var(--main-text-color);
+}
+
+form input:focus-visible {
+    border-color: var(--primary-color);
+    outline-offset: 2px;
+}
