@@ -37,7 +37,7 @@
 
 .header-hero-content h1 {
     color: var(--main-white);
-    font-size: 3rem;
+    font-size: clamp(2rem, 2.5rem, 3rem);
     margin: 0;
 }
 

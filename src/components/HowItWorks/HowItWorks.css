@@ -8,7 +8,6 @@
     justify-content: center;
     text-align: center;
     gap: 20px;
-    flex-basis:380px;
 }
 .howitworks-number{
     display: flex;
@@ -30,4 +29,11 @@
 }
 .howitworks-block:nth-of-type(3) .howitworks-number {
     background: var(--color-variation2);
+}
+
+@media screen and (min-width: 768px) {
+
+    .howitworks-block{
+        flex-basis:380px;
+    }
 }

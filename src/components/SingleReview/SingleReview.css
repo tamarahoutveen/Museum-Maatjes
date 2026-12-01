@@ -5,7 +5,6 @@
     display: flex;
     flex-direction: column;
     gap:8px;
-    flex-basis:380px;
 }
 .review-block-header{
     display: flex;
@@ -26,4 +25,9 @@
 }
 .review-content{
     font-size:0.9rem;
+}
+@media screen and (min-width: 768px) {
+    .review-block {
+        flex-basis: 380px;
+    }
 }

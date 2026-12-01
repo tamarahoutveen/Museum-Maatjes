@@ -1,0 +1,18 @@
+.back-arrow {
+    outline: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    width: 30px;
+    height: 20px;
+}
+.back-arrow svg{
+    width: 30px;
+    height: 20px;
+}
+.purple{
+    filter: brightness(0) saturate(100%) invert(18%) sepia(51%) saturate(2677%) hue-rotate(234deg) brightness(93%) contrast(96%);
+}
+.white{
+    filter: brightness(0) invert(1);
+}
