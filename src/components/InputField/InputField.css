@@ -1,0 +1,59 @@
+.form-field-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.form-field-group label {
+    font-size: 1.1rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+    color: var(--secondary-text-color);
+    display: block;
+}
+
+.form-field-group input[type="date"],
+.form-field-group input[type="text"],
+.form-field-group input[type="password"],
+.form-field-group input[type="email"] {
+    border: 2px solid var(--main-white);
+    outline: none;
+    padding: 10px 15px;
+    font-family: 'Nunito Sans', sans-serif;
+    border-radius: 6px;
+    color: var(--input-field-color);
+    width: 100%;
+}
+
+.form-field-group input:focus {
+    border-color: var(--primary-color);
+    color: var(--main-text-color);
+}
+
+.form-field-group input:focus-visible {
+    border-color: var(--primary-color);
+    outline-offset: 2px;
+}
+
+.error-input,
+.error-input:focus-visible {
+    border-color: var(--fail-color) !important;
+    color: var(--fail-color) !important;
+    outline-offset: 2px;
+}
+
+.error-message {
+    color: var(--fail-color);
+    font-style: italic;
+    font-size: 0.8rem;
+}
+
+@media screen and (min-width: 992px) {
+    /* layout desktop */
+    .form-field-group {
+        gap: 15px;
+    }
+}

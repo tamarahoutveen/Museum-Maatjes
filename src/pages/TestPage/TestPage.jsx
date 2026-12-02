@@ -15,21 +15,7 @@ function TestPage() {
     return (
         <>
         <MainHeader />
-    <section className="home-heading">
-        <article>
-            <h1>Samen kunst ontdekken begint hier</h1>
-            <p className="hero-text">Vind jouw museummaatje en bezoek samen de leukste tentoonstellingen.</p>
-            <Button
-                buttonStyle='alternative'
-                buttonType='button'
-                buttonLabel='Ja, ik meld mij gratis aan'
-                buttonAction={()=>{console.log('button clicked')}}
-                disabledButton={false}
-                addShadow={true}
-            />
 
-        </article>
-    </section>
     <section className="test-content">
         <div className="inner-container">
 

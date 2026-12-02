@@ -5,17 +5,18 @@ import BackArrow from "../../components/BackArrow/BackArrow.jsx";
 
 function EmptyHeader() {
     return (
-        <header className="simple-header">
+        <header className="site-header">
             <div className="inner-container">
-                <nav className="simple-header-nav">
-                    <BackArrow
-                        color="purple"
-                        url="/"
-                    />
-                    <NavLink to="/" className="header-logo"><MuseumMaatjesLogoDark/></NavLink>
-                </nav>
+                <BackArrow
+                    url="/"
+                    color="purple
+            "/>
+
+                <NavLink to="/"><MuseumMaatjesLogoDark className="site-logo"/></NavLink>
             </div>
         </header>
-    );
+    )
+        ;
 }
+
 export default EmptyHeader;

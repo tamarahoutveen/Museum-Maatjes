@@ -1,7 +1,6 @@
 .site-header{
     background: var(--main-white);
     max-width:1200px;
-    width:1200px;
     display:flex;
     flex-direction: row;
     justify-content: space-between;
