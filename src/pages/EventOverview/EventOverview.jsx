@@ -1,6 +1,4 @@
 import './EventOverview.css';
-import MainHeader from "../../components/MainHeader/MainHeader.jsx";
-import MainFooter from "../../components/MainFooter/MainFooter.jsx";
 import Button from "../../components/Button/Button.jsx";
 import {useNavigate} from "react-router-dom";
 import MuseumCard from "../../components/MuseumCard/MuseumCard.jsx";
@@ -10,32 +8,36 @@ function EventOverview() {
     const navigate = useNavigate();
 
     return (
-        <>
-        <MainHeader/>
             <main>
-                <section className="museum-filters">
+                <section className="page-section museum-filters">
                     <div className="inner-container">
                         Hier komen de filters
                     </div>
                 </section>
-                <section className="events-list">
+                <section className="page-section events-list">
                     <div className="inner-container">
                         Hier komt de lijst met oproepjes!
-                        <MuseumCard/>
+                        <MuseumCard
+                        visitStartTime="10.00"
+                        visitEndTime="14.00"
+                        visitDate="27-08-2027"
+                        maxParticipants={10}
+                        totalParticipants={3}
+                        museumId={312}
+                        visitTitle="Een dagje naar Stedelijk museum"
+                        />
                     </div>
                 </section>
                 <Button
                     addShadow={true}
                     buttonLabel="Museumoproep maken"
-                    buttonAction={() => navigate("/nieuw-oproepje") }
+                    buttonAction={() => navigate("/nieuwe-museumoproep") }
                     disabledButton={false}
                     buttonStyle="primary"
                     buttonType="button"
                     className="floating-button"
                     />
             </main>
-            <MainFooter/>
-        </>
     );
 }
 export default EventOverview;

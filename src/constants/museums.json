@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "name": "Rijksmuseum",
+    "location": "Museumstraat 1, Amsterdam",
+    "description": "Het nationale museum voor kunst en geschiedenis met wereldberoemde Nederlandse meesterwerken uit de Gouden Eeuw.",
+    "imgURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg/1280px-South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg",
+    "categoryId": 2
+  },
+  {
+    "id": 2,
+    "name": "Stedelijk Museum",
+    "location": "Museumplein 10, Amsterdam",
+    "description": "Toonaangevend museum voor moderne en hedendaagse kunst en vormgeving op het Museumplein.",
+    "imgURL": "https://s3-eu-west-1.amazonaws.com/production-static-stedelijk/images/_nieuws%20en%20pers/Gebouw/0802stedelijkmuseum2025cossip.jpg",
+    "categoryId": 1
+  },
+  {
+    "id": 3,
+    "name": "Van Gogh Museum",
+    "location": "Museumplein 6, Amsterdam",
+    "description": "De grootste collectie schilderijen, tekeningen en brieven van Vincent van Gogh ter wereld.",
+    "imgURL": "https://cdn-imgix.headout.com/media/images/1eceb3b0-5a6d-4244-804d-146510fe0d72-1785235195899-01546_1.jpg",
+    "categoryId": 2
+  },
+  {
+    "id": 4,
+    "name": "Rijksmuseum van Oudheden",
+    "location": "Rapenburg 28, Leiden",
+    "description": "Het nationale archeologiemuseum van Nederland met vondsten uit het oude Egypte, de klassieke wereld en de Nederlandse oudheid.",
+    "imgURL": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Rijksmuseum_van_Oudheden.jpg",
+    "categoryId": 7
+  },
+  {
+    "id": 5,
+    "name": "Wereldmuseum Leiden",
+    "location": "Steenstraat 1B, Leiden",
+    "description": "Museum over wereldculturen met objecten, verhalen en tentoonstellingen over menselijke creativiteit en verbondenheid.",
+    "imgURL": "https://leiden.wereldmuseum.nl/sites/default/files/styles/teaser_/public/Wereldmuseum%20leiden%20exterieur.jpg",
+    "categoryId": 10
+  },
+  {
+    "id": 6,
+    "name": "Naturalis",
+    "location": "Darwinweg 2, Leiden",
+    "description": "Natuurhistorisch museum en onderzoeksinstituut met indrukwekkende dinoskeletten en alles over de biodiversiteit op aarde.",
+    "imgURL": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Naturalis-Leiden-2019-1.jpg",
+    "categoryId": 8
+  },
+  {
+    "id": 7,
+    "name": "Kasteel de Haar",
+    "location": "Kasteellaan 1, Haarzuilens",
+    "description": "Het grootste en meest sprookjesachtige kasteel van Nederland, omringd door uitgestrekte tuinen en een historisch park.",
+    "imgURL": "https://www.kasteeldehaar.nl/wp-content/uploads/2022/11/DJI_0222.jpg",
+    "categoryId": 5
+  },
+  {
+    "id": 8,
+    "name": "Nederlands Openluchtmuseum",
+    "location": "Hoeferlaan 4, Arnhem",
+    "description": "Authentieke historische huizen, boerderijen, molens en ambachten die het dagelijks leven van vroeger tot leven brengen.",
+    "imgURL": "https://museumtv.nl/wp-content/uploads/2017/08/272b4184961d3d5adf1d4e3b1b7aa9f7f4a992c0-scaled.jpeg",
+    "categoryId": 6
+  },
+  {
+    "id": 9,
+    "name": "FOAM Amsterdam",
+    "location": "Keizersgracht 609, Amsterdam",
+    "description": "Internationaal fotografiemuseum aan de Keizersgracht met wisselende tentoonstellingen van gevestigde namen en jong talent.",
+    "imgURL": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/9d/b3/59/foam-fotografiemuseum.jpg",
+    "categoryId": 3
+  },
+  {
+    "id": 10,
+    "name": "Teylers Museum",
+    "location": "Spaarne 16, Haarlem",
+    "description": "Het oudste museum van Nederland, waar kunst, wetenschap, fossielen en historische instrumenten samenkomen.",
+    "imgURL": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Voorgevel_Teylers_Museum.jpg",
+    "categoryId": 9
+  },
+  {
+    "id": 11,
+    "name": "Centraal Museum",
+    "location": "Agnietenstraat 1, Utrecht",
+    "description": "Het oudste stedelijke museum van Nederland met een veelzijdige collectie van oude kunst, mode, design en Rietveld-ontwerpen.",
+    "imgURL": "https://upload.wikimedia.org/wikipedia/commons/7/76/Exterieur_Centraal_Museum.jpg",
+    "categoryId": 4
+  },
+  {
+    "id": 12,
+    "name": "Mauritshuis",
+    "location": "Plein 29, Den Haag",
+    "description": "Intiem stadspaleis met de beste Nederlandse schilderkunst uit de zeventiende eeuw, waaronder Vermeer en Rembrandt.",
+    "imgURL": "https://www.mauritshuis.nl/media/qcoboao5/mauritshuis.jpg",
+    "categoryId": 2
+  },
+  {
+    "id": 13,
+    "name": "Depot Boijmans Van Beuningen",
+    "location": "Museumpark 24, Rotterdam",
+    "description": "Het eerste publiek toegankelijke kunstdepot ter wereld, gehuisvest in een opvallend spiegelend gebouw.",
+    "imgURL": "https://museumplatform.b-cdn.net/images/v0jkstrt/production/117a6a1aa59e9f66c26a3feb50e73772b813d65e-1747x1310.jpg",
+    "categoryId": 1
+  },
+  {
+    "id": 14,
+    "name": "Kunsthal Rotterdam",
+    "location": "Westzeedijk 341, Rotterdam",
+    "description": "Dynamische tentoonstellingshal zonder vaste collectie, met een breed programma van moderne kunst, cultuur en design.",
+    "imgURL": "https://assets.kunsthal.nl/glide/containers/images/kunsthal-gebouw-van-boven-lr.jpg/8233c77830882d9be80c568655e9dbed/kunsthal-gebouw-van-boven-lr.jpg",
+    "categoryId": 1
+  },
+  {
+    "id": 15,
+    "name": "Louwman Museum",
+    "location": "Leidsestraatweg 57, Den Haag",
+    "description": "Een van de oudste en meest indrukwekkende privécollecties van historische automobielen, koetsen en motorfietsen.",
+    "imgURL": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Louwman_Museum_2023.jpg",
+    "categoryId": 9
+  },
+  {
+    "id": 16,
+    "name": "Museum MORE",
+    "location": "Hoofdstraat 28, Gorssel",
+    "description": "Het grootste museum voor Nederlands modern realisme met werken van onder anderen Carel Willink en Pyke Koch.",
+    "imgURL": "https://gorssel.nl/images/erop_uit/MuseumMore/Museum_JR_16-12-2025_1.jpg",
+    "categoryId": 1
+  },
+  {
+    "id": 17,
+    "name": "Nationaal Militair Museum",
+    "location": "Verlengde Paltzerweg 1, Soesterberg",
+    "description": "Museum over de geschiedenis en betekenis van de Nederlandse krijgsmacht, met een grote collectie voertuigen en vliegtuigen.",
+    "imgURL": "https://assets.plaece.nl/odp-ubase/image/8aa2027d-b37e-4184-ae8a-36ad140ae350_786320606.jpg",
+    "categoryId": 6
+  },
+  {
+    "id": 18,
+    "name": "TextielMuseum",
+    "location": "Goirkestraat 96, Tilburg",
+    "description": "Een werkend museum in een voormalige textielfabriek waar erfgoed, hedendaagse textielkunst en innovatie samenkomen.",
+    "imgURL": "https://assets.plaece.nl/odp-visitbrabant/image/679423b7e555ddcd65a5025ea4ddb357e8b76144.jpeg",
+    "categoryId": 4
+  },
+  {
+    "id": 19,
+    "name": "Paleis Het Loo",
+    "location": "Koninklijk Park 16, Apeldoorn",
+    "description": "Voormalig koninklijk zomerpaleis met rijk ingerichte vertrekken, koninklijke stallen en symmetrische baroktuinen.",
+    "imgURL": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Paleis_Het_Loo_Apeldoorn.jpg",
+    "categoryId": 6
+  },
+  {
+    "id": 20,
+    "name": "Kröller-Müller Museum",
+    "location": "Houtkampweg 6, Otterlo",
+    "description": "Midden op de Veluwe gelegen museum met een beroemde Van Gogh-collectie en een van de grootste beeldentuinen van Europa.",
+    "imgURL": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Entrance_Kröller-Müller_Museum.JPG",
+    "categoryId": 2
+  }
+]

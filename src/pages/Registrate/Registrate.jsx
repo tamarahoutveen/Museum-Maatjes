@@ -1,9 +1,7 @@
 import './Registrate.css';
-import Header from "../../components/EmptyHeader/EmptyHeader.jsx";
 import InputField from "../../components/InputField/InputField.jsx";
 import {useForm} from "react-hook-form";
 import Button from "../../components/Button/Button.jsx";
-import MainFooter from "../../components/MainFooter/MainFooter.jsx";
 
 function Registrate() {
 
@@ -16,10 +14,8 @@ function Registrate() {
     }
 
     return (
-        <>
-            <Header/>
             <main>
-                <section className="registrate">
+                <section className="page-section registrate">
                     <div className="inner-container">
                         <h1>Registreer je gratis bij Museum Maatjes</h1>
                         <form onSubmit={handleSubmit(handleFormSubmit)} noValidate className="register-form">
@@ -122,8 +118,6 @@ function Registrate() {
                     </div>
                 </section>
             </main>
-            <MainFooter />
-        </>
     );
 }
 

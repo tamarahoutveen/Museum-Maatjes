@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "username": "Tamara",
+    "email": "tamarahoutveen@gmail.com",
+    "password": "wachtwoord1#",
+    "age" : 37,
+    "gender" : "vrouw",
+    "place" : "Leusden",
+    "profilePhoto" : "dummy-portrait.jpg",
+    "categoryPref" : [1,2,4,7,8,10]
+  },
+  {
+    "id": 2,
+    "username": "Samantha123",
+    "email": "samantha123@gmail.com",
+    "password": "wachtwoord2#",
+    "age" : 24,
+    "gender" : "vrouw",
+    "place" : "Amersfoort",
+    "profilePhoto" : "dummy-portrait.jpg",
+    "categoryPref" : [3,4,7,8,10]
+  },
+  {
+    "id": 3,
+    "username": "Sjors",
+    "email": "sjorshoutveen@gmail.com",
+    "password": "wachtwoord3!",
+    "age" : 24,
+    "gender" : "man",
+    "place" : "Alphen aan den Rijn",
+    "profilePhoto" : "dummy-portrait.jpg",
+    "categoryPref" : [2,5,6]
+  },
+  {
+    "id": 4,
+    "username": "Master Hans",
+    "email": "masterhans@hotmail.com",
+    "password": "wachtwoord4!#",
+    "age" : 60,
+    "gender" : "man",
+    "place" : "Groningen",
+    "profilePhoto" : "dummy-portrait.jpg",
+    "categoryPref" : [1,2]
+  },
+  {
+    "id": 5,
+    "username": "Power kip",
+    "email": "powerkip@live.nl",
+    "password": "wachtwoord5!#",
+    "age" : 18,
+    "gender" : "non-binair",
+    "place" : "Amsterdam",
+    "profilePhoto" : "dummy-portrait.jpg",
+    "categoryPref" : [3]
+  }
+]

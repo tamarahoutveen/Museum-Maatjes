@@ -1,8 +1,0 @@
-.test-content .inner-container{
-    padding:100px 0px;
-    display:flex;
-    flex-direction: column;
-    gap:40px;
-    justify-content: flex-start;
-    align-items: flex-start;
-}

@@ -1,40 +1,141 @@
-.site-header{
+.site-header {
     background: var(--main-white);
-    max-width:1200px;
-    display:flex;
+    width: 100%;
+    max-width: 1200px;
+    position: sticky;
+    top: 0;
+    left: 0;
+    /*transform: translateX(-50%);*/
+    z-index: 100;
+    display: flex;
     flex-direction: row;
     justify-content: space-between;
+    gap: 20px;
     align-items: center;
-    padding:25px 40px;
-    border-radius:60px;
-    margin-top:30px;
+    padding: 18px 32px;
 }
-.site-logo > svg{
-    height:50px;
-    width:auto;
-
+.site-header--overlay{
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
 }
-/*Nav*/
 
-.site-header nav ul{
-    display:flex;
+.no-login-header {
+    flex-direction: column;
+}
+
+.site-logo > svg {
+    height: 50px;
+    width: auto;
+}
+
+/* Nav */
+.no-login {
+    display: flex;
     flex-direction: row;
-    gap:30px;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.site-header .main-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 10px;
+    right: 10px;
+    background: var(--main-white);
+    border-radius: 10px;
+    padding: 20px 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.site-header .main-nav.is-open {
+    display: block;
+}
+
+.site-header .main-nav.is-open ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.site-header .main-nav.is-open ul li.icon-item + li.icon-item {
+    margin-left: 0;
+}
+
+.site-header nav ul {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
     justify-content: flex-end;
     align-items: center;
 }
-.site-header nav ul li{
-    list-style: none;
 
+.site-header nav ul li {
+    list-style: none;
 }
-.site-header nav ul li a{
+
+.site-header nav ul li a {
     color: var(--main-text-color);
     font-size: 1rem;
     text-decoration: none;
 }
+.site-header .nav-icon {
+    display: none;
+}
+
+.site-header .nav-label {
+    display: inline;
+}
+
 /* ------------------------------- Media Queries -------------------------------- */
 
 @media screen and (min-width: 992px) {
-    /*layout desktop*/
+    /* Layout desktop */
+    .site-header {
+        width: calc(100% - 40px);
+        top: 20px;
+        border-radius: 60px;
+        flex-direction: row;
+    }
 
+    .site-header.no-login-header {
+        flex-direction: row;
+    }
+
+    .site-header .hamburger-button {
+        display: none;
+    }
+
+    .site-header .main-nav,
+    .site-header .main-nav.is-open {
+        display: flex;
+        align-items: center;
+        position: static;
+        background: transparent;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .site-header .main-nav ul,
+    .site-header .main-nav.is-open ul {
+        flex-direction: row;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .site-header .main-nav ul li.icon-item + li.icon-item,
+    .site-header .main-nav.is-open ul li.icon-item + li.icon-item {
+        margin-left: -20px;
+    }
+    .site-header .nav-icon {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .site-header .nav-label {
+        display: none;
+    }
 }

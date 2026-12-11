@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Moderne kunst",
+    "description": "Hedendaagse en twintigste-eeuwse kunst met vernieuwende vormen, kleurgebruik en ideeën."
+  },
+  {
+    "id": 2,
+    "name": "Oude meesters",
+    "description": "Klassieke schilderijen en beeldhouwkunst uit de middeleeuwen tot en met de achttiende eeuw."
+  },
+  {
+    "id": 3,
+    "name": "Fotografie & film",
+    "description": "Beeldverhalen, documentaire fotografie, analoge en digitale kunst en bewegend beeld."
+  },
+  {
+    "id": 4,
+    "name": "Design & Mode",
+    "description": "Vormgeving, meubels, industriële objecten en kledinggeschiedenis door de tijd heen."
+  },
+  {
+    "id": 5,
+    "name": "Kastelen",
+    "description": "Historische burchten, buitenplaatsen en landgoederen met interieurs en verhalen over adel en leven vroeger."
+  },
+  {
+    "id": 6,
+    "name": "Openlucht & Erfgoed",
+    "description": "Authentieke gebouwen, ambachten, streekgerechten en het dagelijks leven uit het Nederlandse erfgoed."
+  },
+  {
+    "id": 7,
+    "name": "Archeologie & Oudheid",
+    "description": "Sporen en vondsten uit de prehistorie, de klassieke oudheid en vroege beschavingen."
+  },
+  {
+    "id": 8,
+    "name": "Natuurhistorie",
+    "description": "De diversiteit van de natuur, dieren, planten, gesteenten en de ontwikkeling van het leven op aarde."
+  },
+  {
+    "id": 9,
+    "name": "Wetenschap & Techniek",
+    "description": "Uitvindingen, natuurkunde, ruimtevaart, energie en hoe technologie onze wereld heeft gevormd."
+  },
+  {
+    "id": 10,
+    "name": "Volkenkunde",
+    "description": "Culturen, tradities, kunstvoorwerpen en levenswijzen van gemeenschappen over de hele wereld."
+  }
+]

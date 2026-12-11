@@ -1,16 +1,27 @@
 import './HomeNoLogin.css';
-import MainFooter from "../../components/MainFooter/MainFooter.jsx";
-import NoLoginHeader from "../../components/NoLoginHeader/NoLoginHeader.jsx";
 import HowItWorks from "../../components/HowItWorks/HowItWorks.jsx";
 import SingleReview from "../../components/SingleReview/SingleReview.jsx";
 import DummyPortrait from "../../assets/images/dummy-portrait.jpg";
+import Button from "../../components/Button/Button.jsx";
 
 function HomeNoLogin() {
     return (
-        <>
-            <NoLoginHeader/>
             <main>
-                <section className="howitworks-section">
+                <section className="page-section hero-content">
+                    <div className="inner-container">
+                        <h1>Samen kunst ontdekken begint hier</h1>
+                        <p className="hero-text">Vind jouw museummaatje en bezoek samen de leukste tentoonstellingen.</p>
+                        <Button
+                            buttonStyle='alternative'
+                            buttonType='button'
+                            buttonLabel='Ja, ik meld mij gratis aan'
+                            buttonAction={() => { navigate("/registreren")} }
+                            disabledButton={false}
+                            addShadow={true}
+                        />
+                    </div>
+                </section>
+                <section className="page-section howitworks-section">
                     <div className="inner-container">
                         <h2>Zo werkt het</h2>
                         <div className="howitworks-steps">
@@ -32,7 +43,7 @@ function HomeNoLogin() {
                         </div>
                     </div>
                 </section>
-                <section className="review-section">
+                <section className="page-section review-section">
                     <div className="inner-container">
                         <h2>Zij gingen je voor</h2>
                         <div className="reviews">
@@ -62,8 +73,6 @@ function HomeNoLogin() {
                     </div>
                 </section>
             </main>
-            <MainFooter/>
-        </>
     );
 }
 

@@ -1,9 +1,7 @@
 import './Login.css';
-import Header from "../../components/EmptyHeader/EmptyHeader.jsx";
 import InputField from "../../components/InputField/InputField.jsx";
 import {useForm} from "react-hook-form";
 import Button from "../../components/Button/Button.jsx";
-import MainFooter from "../../components/MainFooter/MainFooter.jsx";
 
 function Login() {
 
@@ -16,11 +14,8 @@ function Login() {
     }
 
     return (
-        <>
-            <Header/>
-
             <main>
-                <section className="registrate">
+                <section className="page-section registrate">
                     <div className="inner-container">
                         <h1>Inloggen</h1>
                         <form onSubmit={handleSubmit(handleFormSubmit)} noValidate className="register-form">
@@ -75,8 +70,6 @@ function Login() {
                     </div>
                 </section>
             </main>
-            <MainFooter />
-        </>
     );
 }
 
