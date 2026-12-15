@@ -1,16 +1,83 @@
 .museum-card {
-    flex-basis: 285px;
+    flex-basis: 100%;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: flex-start;
     background: var(--main-white);
     border-radius: 10px;
 }
+.museum-card:hover{
+    box-shadow: 0px 10px 10px rgba(0,0,0,0.1);
+}
 .museum-card-header {
     background: var(--color-variation1);
-    border-radius: 10px 10px 0 0;
+    border-radius: 10px 0 0 10px;
     padding: 20px 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-basis: 80px;
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+.museum-card-header-pink{
+    background: var(--color-variation1);
+}
+.museum-card-header-blue{
+    background: var(--primary-color);
+}
+.museum-card-header-green {
+    background: var(--secondary-color);
+}
+.museum-card-header-yellow{
+    background: var(--accent-color) !important;
+}
+.museum-card-header-purple{
+    background: var(--color-variation2);
+}
+.museum-card-icon{
+    filter: brightness(0) invert(1);
+    height: 45px;
+    width: auto;
 }
 .museum-card-body {
     padding:20px;
+    font-size:0.8rem;
+    display:flex;
+    flex-direction: column;
+    gap:12px;
+}
+.museum-card h3{
+    font-size: 1rem;
+    line-height: 1.2;
+    margin: 0;
+}
+.museum-card-meta-icon {
+    height: 17px;
+    width: auto;
+}
+.museumvisit-date,
+.museumvisit-participants,
+.museumvisit-location {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+}
+.museum-card-date-participants{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+@media screen and (min-width: 768px) {
+    .museum-card {
+        flex-basis: 270px;
+        flex-direction: column;
+    }
+    .museum-card-header {
+        border-radius: 10px 10px 0 0;
+    }
 }

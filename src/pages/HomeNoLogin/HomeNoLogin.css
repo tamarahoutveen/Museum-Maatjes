@@ -63,14 +63,16 @@
     align-items: center;
 }
 
-section h2 {
+.howitworks-section h2,
+.review-section h2{
     font-size: 2rem;
     position: relative;
     width: fit-content;
     margin-bottom:16px;
 }
 
-section h2::after {
+.howitworks-section h2::after,
+.review-section h2::after {
     content: url("../../assets/icons/wave-icon.svg");
     display: block;
     width: 60px;

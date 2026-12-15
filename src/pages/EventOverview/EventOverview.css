@@ -1,0 +1,17 @@
+.events-list .inner-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.floating-button {
+    position: fixed;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    z-index: 20;
+}
+@media screen and (min-width: 768px) {
+    .floating-button {
+        bottom: 30px;
+    }
+}

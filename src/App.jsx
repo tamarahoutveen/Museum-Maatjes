@@ -17,6 +17,7 @@ import Cookies from "./pages/Cookies/Cookies";
 import HomeDashboard from "./pages/HomeDashboard/HomeDashboard";
 import MainHeader from "./components/MainHeader/MainHeader.jsx";
 import MainFooter from "./components/MainFooter/MainFooter.jsx";
+import PageNotFound from "./pages/PageNotFound/PageNotFound.jsx";
 
 function App() {
 
@@ -48,6 +49,7 @@ function App() {
                 <Route path="/privacy" element={<PrivacyPolicy/>}/>
                 <Route path="/cookies" element={<Cookies/>}/>
                 <Route path="/over-ons" element={<AboutUs/>}/>
+                <Route path="*" element={<PageNotFound />}/>
             </Routes>
             <MainFooter/>
 

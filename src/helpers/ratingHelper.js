@@ -23,5 +23,3 @@ export function ratingHelper(rating) {
     }
     return starsArray;
 }
-
-export default ratingHelper;

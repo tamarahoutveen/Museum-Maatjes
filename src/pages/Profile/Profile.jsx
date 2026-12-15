@@ -1,22 +1,65 @@
 import './Profile.css';
 import temporaryProfileImage from "../../assets/images/temp-profile-image.png";
 import Button from "../../components/Button/Button.jsx";
+import InputField from "../../components/InputField/InputField.jsx";
+import {useForm} from "react-hook-form";
 
 function ProfilePage() {
+    const {register, handleSubmit, formState:{errors}} = useForm();
+
+    function handleFormSubmit(data){
+        console.log(data);
+    }
+
     return (
-        <main className="profile-page">
+        <main>
             <section className="page-section page-header">
                 <div className="inner-container">
-                    <a href="#">Pijltje</a>
                     <h1>Profiel aanpassen</h1>
                 </div>
             </section>
             <section className="page-section page-content">
                 <div className="inner-container">
-                    <form className="profile-form">
+                    <form className="profile-form" noValidate onSubmit={handleSubmit(handleFormSubmit)}>
                         <div className="profile-form-main">
-                            <label htmlFor="birthday">Geboortedatum (DD-MM-YYYY)</label>
-                            <input id="birthday" name="birthday" type="date" value="1900-01-01"/>
+                            <InputField
+                                inputLabel="Geboortedatum (DD-MM-YYYY)"
+                                inputName="birthday"
+                                placeholder="00-00-2000"
+                                errors={errors}
+                                register={register}
+                                inputId="birthday"
+                                inputType="date"
+                                validationRules={{
+                                    required: {
+                                        value: true,
+                                        message: "Het invullen van een geboortedatum is verplicht.",
+                                    },
+                                    validate: (value) => {
+                                        if (!value) return true;
+
+                                        const selectedDate = new Date(value);
+                                        const today = new Date();
+
+                                        if (Number.isNaN(selectedDate.getTime())) {
+                                            return "Vul een geldige datum in.";
+                                        }
+                                        if (selectedDate > today) {
+                                            return "Je geboortedatum kan niet in de toekomst liggen.";
+                                        }
+                                        const minAgeDate = new Date(
+                                            today.getFullYear() - 16,
+                                            today.getMonth(),
+                                            today.getDate()
+                                        );
+                                        if (selectedDate > minAgeDate) {
+                                            return "Je moet minimaal 16 jaar zijn om een profiel aan te maken.";
+                                        }
+
+                                        return true;
+                                    },
+                                }}
+                                />
                             <fieldset>
                                 <legend>Geslacht</legend>
                                 <label>
@@ -37,11 +80,28 @@ function ProfilePage() {
                                 </label>
                             </fieldset>
 
-                            <label htmlFor="city">Woonplaats</label>
-                            <input id="city" name="city" type="text" placeholder="Waar woon je?"/>
+                            <InputField
+                                inputLabel="Woonplaats"
+                                register={register}
+                                errors={errors}
+                                placeholder="Waar woon je?"
+                                inputName="city"
+                                inputType="text"
+                                inputId="city"
+                                validationRules={{
+                                    required: {
+                                        value: false,
+                                    },
+                                    minLength: {
+                                        value: 3,
+                                        message: "Je woonplaats moet ten minste 3 karakters lang zijn."
+                                    }
+                                }}
+                                />
 
-                            <fieldset>
+                            <fieldset className="preferences-group">
                                 <legend>Museumvoorkeuren</legend>
+                                <div className="preferences-options">
                                 <label>
                                     <input type="checkbox" name="preferences" value="moderne-kunst"/>
                                     Moderne kunst
@@ -82,18 +142,84 @@ function ProfilePage() {
                                     <input type="checkbox" name="preferences" value="volkenkunde"/>
                                     Volkenkunde
                                 </label>
+                                </div>
                             </fieldset>
 
-                            <label htmlFor="username">Gebruikersnaam wijzigen</label>
-                            <input id="username" name="username" type="text" value="Username"/>
+                            <InputField
+                                inputLabel="Gebruikersnaam wijzigen"
+                                register={register}
+                                errors={errors}
+                                placeholder="hier de huidige gebruikersnaam"
+                                inputName="username"
+                                inputId="username"
+                                inputType="text"
+                                validationRules={
+                                {
+                                    required: {
+                                        value: false,
+
+                                    },
+                                    minLength: {
+                                        value: 3,
+                                        message:"Je nieuwe gebruikersnaam moet minimaal 3 tekens lang zijn."
+                                    },
+                                    maxLength: {
+                                        value: 20,
+                                        message: "Je moet minimaal 2 tekens lang zijn."
+                                    }
+                                }
+                                }
+
+                                />
 
                             <h2>Wachtwoord wijzigen:</h2>
 
-                            <label htmlFor="current-password">Oud wachtwoord</label>
-                            <input id="current-password" name="currentPassword" type="password"/>
+                            <div className="form-group">
+                                <InputField
+                                    inputLabel="Oud Wachtwoord"
+                                    inputType="password"
+                                    inputId="password-old"
+                                    placeholder=""
+                                    inputName="password-old"
+                                    register={register}
+                                    errors={errors}
+                                    validationRules={{
+                                        required: {
+                                            value: true,
+                                            message: "Het invoeren van een wachtwoord is verplicht.",
+                                        },
+                                        minLength: {
+                                            value: 8,
+                                            message: "Het wachtwoord moet minimaal 8 tekens en ten minste 1 cijfer en 1 speciaal teken (bijv. !@#$) bevatten.",
+                                        },
+                                        pattern: {
+                                            value: /^(?=.*\d)(?=.*[^A-Za-z0-9]).+$/,
+                                            message: "Het wachtwoord moet ten minste 1 cijfer en 1 speciaal teken (bijv. !@#$) bevatten.",
+                                        },
+                                    }}
+                                />
 
-                            <label htmlFor="new-password">Nieuw wachtwoord</label>
-                            <input id="new-password" name="newPassword" type="password"/>
+                                <InputField
+                                    inputLabel="Nieuw wachtwoord"
+                                    inputType="password"
+                                    inputId="password-new"
+                                    placeholder=""
+                                    inputName="password-new"
+                                    register={register}
+                                    errors={errors}
+                                    validationRules={{
+                                        minLength: {
+                                            value: 8,
+                                            message: "Het wachtwoord moet minimaal 8 tekens en ten minste 1 cijfer en 1 speciaal teken (bijv. !@#$) bevatten.",
+                                        },
+                                        pattern: {
+                                            value: /^(?=.*\d)(?=.*[^A-Za-z0-9]).+$/,
+                                            message: "Het wachtwoord moet ten minste 1 cijfer en 1 speciaal teken (bijv. !@#$) bevatten.",
+                                        }
+                                    }
+                                    }
+                                />
+                            </div>
 
                             <Button
                                 disabledButton={false}

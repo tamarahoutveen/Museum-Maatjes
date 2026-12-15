@@ -6,8 +6,8 @@
         3.1 Reusables
         3.2 Other
     4. Areas
-        4.1 Header
-        4.2 Introduction
+        4.1 Forms
+        4.2
         etc.
     5. Media Queries
 ////////////////////////*/
@@ -66,13 +66,15 @@ h1, h2, h3, h4, h5, h6 {
     font-family: "Quicksand", sans-serif;
     font-weight: bold;
     line-height: 1.1;
+    margin-bottom: 1.5rem;
 }
 
 h1 {
-    font-size: clamp(1.8rem, 2rem, 2.3rem);
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.3rem);
     position: relative;
-    margin-bottom: 16px;
-    width: fit-content;
+    margin-bottom: 40px;
+    /*width: fit-content;*/
+    text-align: center;
 }
 
 h1::after {
@@ -86,15 +88,30 @@ h1::after {
 }
 
 h2 {
-    font-size: clamp(1.4rem, 1.75rem, 1.8rem);
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem);
 }
 
 h3 {
-    font-size: clamp(1.2rem, 1.5rem, 1.6rem);
+    font-size: clamp(1.2rem, 0.95rem + 0.8vw, 1.6rem);
 }
 
 a {
     text-decoration: none;
+    color: var(--secondary-text-color);
+    transition: color 0.2s;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--primary-color);
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+.center-text {
+    text-align: center;
 }
 
 /* ------------------------------- 3. Layout --------------------------------------- */
@@ -121,6 +138,159 @@ main {
     padding: 60px 0;
 }
 
+/* ------------------------------- 4. Areas ----------------------------------- */
+
+/* --------------- 4.1 Forms ----------------------- */
+
+.form-field-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 80ch;
+}
+.form-field-group h2 {
+    margin: 0;
+}
+
+.form-field-group label,
+fieldset legend {
+    font-size: 1.1rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+    color: var(--secondary-text-color);
+    display: block;
+}
+
+.form-field-group input[type="date"],
+.form-field-group input[type="text"],
+.form-field-group input[type="password"],
+.form-field-group input[type="email"],
+.form-field-group input[type="date"],
+.form-field-group input[type="time"],
+.form-field-group textarea {
+    border: 2px solid var(--main-white);
+    outline: none;
+    padding: 10px 15px;
+    font-family: 'Nunito Sans', sans-serif;
+    border-radius: 6px;
+    color: var(--input-field-color);
+    width: 100%;
+}
+
+.form-field-group textarea {
+    resize: vertical;
+    width: 100%;
+    height: 200px;
+    color: var(--main-text-color);
+}
+
+.form-field-group input:focus {
+    border-color: var(--primary-color);
+    color: var(--main-text-color);
+}
+
+.form-field-group input:focus-visible {
+    border-color: var(--primary-color);
+    outline-offset: 2px;
+}
+
+.error-input,
+.error-input:focus-visible {
+    border-color: var(--fail-color) !important;
+    color: var(--fail-color) !important;
+    outline-offset: 2px;
+}
+
+.error-message {
+    color: var(--fail-color);
+    font-style: italic;
+    font-size: 0.8rem;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap:10px;
+}
+fieldset label{
+    display: inline-flex;
+    gap: 10px;
+    padding:10px 0;
+}
+input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    background-color: var(--main-white);
+    display: grid;
+    place-content: center;
+}
+
+input[type="radio"]::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    transform: scale(0);
+    background-color: var(--primary-color);
+}
+
+input[type="radio"]:checked {
+    border-color: var(--primary-color);
+}
+
+input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+input[type="radio"]:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.preferences-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--primary-color);
+    background-color: var(--main-white);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--primary-color);
+}
+
+input[type="checkbox"]:checked::before {
+    content: "✓";
+    color: var(--main-white);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
 /* ------------------------------- 5. Media Queries -------------------------------- */
 
 @media screen and (min-width: 768px) {
@@ -142,5 +312,9 @@ main {
 
     main section {
         padding: 120px 0;
+    }
+
+    .form-field-group {
+        gap: 15px;
     }
 }

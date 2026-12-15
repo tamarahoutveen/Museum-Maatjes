@@ -2,7 +2,7 @@ import './Button.css';
 
 function Button({
                     buttonType, buttonStyle, addShadow, buttonAction = () => {
-    }, buttonLabel, disabledButton = false
+    }, buttonLabel, disabledButton = false, className
                 }) {
 
     switch (buttonStyle) {
@@ -25,6 +25,7 @@ function Button({
 
     const classes = [
         buttonStyle,
+        className,
         addShadow && 'button-shadow'
     ]
         .filter(Boolean)

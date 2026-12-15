@@ -1,0 +1,53 @@
+.dashboard-header {
+    padding: 200px 0 60px 0;
+    background-color: var(--primary-color);
+    text-align: center;
+    color: var(--main-white);
+}
+
+.dashboard-header .inner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.dashboard-header h1 {
+    color: var(--main-white);
+}
+
+.dashboard-header h1::after {
+    filter: brightness(0) invert(1);
+}
+
+.home-dashboard-profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.museum-events-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+}
+
+.events-home-dashboard .inner-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.view-more-home {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.events-home-dashboard .inner-container button {
+    margin: 0 auto;
+}
