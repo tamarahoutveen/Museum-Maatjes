@@ -1,0 +1,37 @@
+.dashboard-agendaitem {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    font-size:0.8rem;
+    padding: 10px 0;
+    border-bottom: 1px solid #c6c6c6;
+}
+.dashboard-agendaitem:last-of-type {
+    border-bottom: none;
+}
+
+.dashboard-agendaitem h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+.dashboard-agendaitem span{
+    flex-basis: 100px;
+}
+.dashboard-agendaitem .arrow-icon {
+    width: 15px;
+    height: auto;
+}
+
+@media screen and (min-width: 768px){
+    .dashboard-agendaitem {
+
+    }
+    .dashboard-agendaitem h3 {
+        font-size: 1.2rem;
+    }
+    .dashboard-agendaitem .arrow-icon {
+        width: 30px;
+    }
+}

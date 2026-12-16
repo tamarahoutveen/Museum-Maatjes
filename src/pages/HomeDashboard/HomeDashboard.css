@@ -27,6 +27,9 @@
     border-radius: 50%;
     object-fit: cover;
 }
+.dashboard-agenda-section{
+    padding-bottom:0;
+}
 
 .museum-events-list {
     display: flex;
@@ -51,3 +54,4 @@
 .events-home-dashboard .inner-container button {
     margin: 0 auto;
 }
+

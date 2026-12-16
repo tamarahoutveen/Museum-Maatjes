@@ -1,10 +1,11 @@
 import './HomeDashboard.css';
 import dummyPhoto from '../../assets/images/dummy-portrait.jpg';
-import { useNavigate, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import {useNavigate, Link} from "react-router-dom";
+import {useEffect, useState} from "react";
 import axios from "axios";
 import MuseumCard from "../../components/MuseumCard/MuseumCard.jsx";
 import Button from "../../components/Button/Button.jsx";
+import DashboardAgendaItem from "../../components/DashboardAgendaItem/DashboardAgendaItem.jsx";
 
 function HomeDashboard() {
     const navigate = useNavigate();
@@ -47,22 +48,50 @@ function HomeDashboard() {
                 }));
             }
         }
+
         fetchEventList();
 
-        }, []);
+    }, []);
 
     return (
         <main>
             <section className="page-section dashboard-header">
                 <div className="inner-container">
-                    <img src={dummyPhoto} alt="Samantha" className="home-dashboard-profile-image" />
+                    <img src={dummyPhoto} alt="Samantha" className="home-dashboard-profile-image"/>
                     <h1>Welkom Samantha</h1>
                 </div>
             </section>
-            <section className="page-section">
+            <section className="page-section dashboard-agenda-section">
                 <div className="inner-container">
                     <h2>Jouw agenda</h2>
-                    <p>Hier komen de agenda items</p>
+                    <div className="dashboard-agenda">
+                        <DashboardAgendaItem
+                            date="3 nov 2026"
+                            time="10:00 - 15:00"
+                            title="Dagje musea in Amersfoort - Kunsthal Kade, Amersfoort"
+                            url="/"
+                            />
+                        <DashboardAgendaItem
+                            date="3 nov 2026"
+                            time="10:00 - 15:00"
+                            title="Dagje musea in Amersfoort - Kunsthal Kade, Amersfoort"
+                            url="/"
+                        />
+                        <DashboardAgendaItem
+                            date="3 nov 2026"
+                            time="10:00 - 15:00"
+                            title="Dagje musea in Amersfoort - Kunsthal Kade, Amersfoort"
+                            url="/"
+                        />
+                        <DashboardAgendaItem
+                            date="3 nov 2026"
+                            time="10:00 - 15:00"
+                            title="Dagje musea in Amersfoort - Kunsthal Kade, Amersfoort"
+                            url="/"
+                        />
+
+
+                    </div>
                 </div>
             </section>
             <section className="page-section events-home-dashboard">
