@@ -3,13 +3,63 @@ import temporaryProfileImage from "../../assets/images/temp-profile-image.png";
 import Button from "../../components/Button/Button.jsx";
 import InputField from "../../components/InputField/InputField.jsx";
 import {useForm} from "react-hook-form";
+import Checkboxes from "../../components/Checkboxes/Checkboxes.jsx";
+import RadioButtons from "../../components/RadioButtons/RadioButtons.jsx";
+import {useEffect, useState} from "react";
 
 function ProfilePage() {
-    const {register, handleSubmit, formState:{errors}} = useForm();
+    const {register, handleSubmit, formState: {errors}} = useForm({
+        defaultValues: {
+            birthday: "2000-01-01",
+            email: "samantha@voorbeeld.nl",
+            gender: "female",
+            city: "Leiden",
+            museumpreferences: ["moderne-kunst", "archeologie-oudheid"],
+            username: "samantha_m",
+        },
+    });
+    const museumPreferences = [
+        {id: 1, value: "moderne-kunst", label: "Moderne kunst"},
+        {id: 2, value: "openlucht-erfgoed", label: "Openlucht & Erfgoed"},
+        {id: 3, value: "oude-meesters", label: "Oude meesters"},
+        {id: 4, value: "archeologie-oudheid", label: "Archeologie & Oudheid"},
+        {id: 5, value: "fotografie-film", label: "Fotografie & Film"},
+        {id: 6, value: "natuurhistorie", label: "Natuurhistorie"},
+        {id: 7, value: "design-mode", label: "Design & Mode"},
+        {id: 8, value: "wetenschap-techniek", label: "Wetenschap & Techniek"},
+        {id: 9, value: "kastelen", label: "Kastelen"},
+        {id: 10, value: "volkenkunde", label: "Volkenkunde"},
+    ];
+    const [previewUrl, setPreviewUrl] = useState(temporaryProfileImage);
+    const [avatarFile, setAvatarFile] = useState(null);
 
-    function handleFormSubmit(data){
-        console.log(data);
+    function handleAvatarChange(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+
+        const objectUrl = URL.createObjectURL(file);
+        setAvatarFile(file);
+        setPreviewUrl(objectUrl);
     }
+
+    function handleFormSubmit(data) {
+        const completeData = {
+            ...data,
+            profileImg: avatarFile,
+        };
+
+        console.log(completeData);
+    }
+
+    useEffect(() => {
+        if (!previewUrl || previewUrl === temporaryProfileImage) {
+            return;
+        }
+
+        return function cleanup() {
+            URL.revokeObjectURL(previewUrl);
+        }
+    }, [previewUrl]);
 
     return (
         <main>
@@ -59,26 +109,35 @@ function ProfilePage() {
                                         return true;
                                     },
                                 }}
-                                />
-                            <fieldset>
-                                <legend>Geslacht</legend>
-                                <label>
-                                    <input type="radio" name="gender" value="prefer_not_to_say"/>
-                                    Zeg ik liever niet
-                                </label>
-                                <label>
-                                    <input type="radio" name="gender" value="male"/>
-                                    Man
-                                </label>
-                                <label>
-                                    <input type="radio" name="gender" value="female"/>
-                                    Vrouw
-                                </label>
-                                <label>
-                                    <input type="radio" name="gender" value="non_binary"/>
-                                    Non-binair
-                                </label>
-                            </fieldset>
+                            />
+                            <RadioButtons
+                                register={register}
+                                label="Geslacht"
+                                name="gender"
+                                radioButtons={[
+                                    {
+                                        id: 1,
+                                        value: "prefer_not_to_say",
+                                        label: "Zeg ik liever niet"
+                                    },
+                                    {
+                                        id: 2,
+                                        value: "male",
+                                        label: "Man"
+                                    },
+                                    {
+                                        id: 3,
+                                        value: "female",
+                                        label: "Vrouw"
+                                    },
+                                    {
+                                        id: 4,
+                                        value: "non_binary",
+                                        label: "Non-binair"
+                                    },
+
+                                ]}
+                            />
 
                             <InputField
                                 inputLabel="Woonplaats"
@@ -97,53 +156,14 @@ function ProfilePage() {
                                         message: "Je woonplaats moet ten minste 3 karakters lang zijn."
                                     }
                                 }}
-                                />
+                            />
 
-                            <fieldset className="preferences-group">
-                                <legend>Museumvoorkeuren</legend>
-                                <div className="preferences-options">
-                                <label>
-                                    <input type="checkbox" name="preferences" value="moderne-kunst"/>
-                                    Moderne kunst
-                                </label>
-                                <label>
-                                    <input type="checkbox" name="preferences" value="openlucht-erfgoed"/>
-                                    Openlucht &amp; Erfgoed
-                                </label>
-                                <label>
-                                    <input type="checkbox" name="preferences" value="oude-meesters"/>
-                                    Oude meesters
-                                </label>
-                                <label>
-                                    <input type="checkbox" name="preferences" value="archeologie-oudheid"/>
-                                    Archeologie &amp; Oudheid
-                                </label>
-                                <label>
-                                    <input type="checkbox" name="preferences" value="fotografie-film"/>
-                                    Fotografie &amp; Film
-                                </label>
-                                <label>
-                                    <input type="checkbox" name="preferences" value="natuurhistorie"/>
-                                    Natuurhistorie
-                                </label>
-                                <label>
-                                    <input type="checkbox" name="preferences" value="design-mode"/>
-                                    Design &amp; Mode
-                                </label>
-                                <label>
-                                    <input type="checkbox" name="preferences" value="wetenschap-techniek"/>
-                                    Wetenschap &amp; Techniek
-                                </label>
-                                <label>
-                                    <input type="checkbox" name="preferences" value="kastelen"/>
-                                    Kastelen
-                                </label>
-                                <label>
-                                    <input type="checkbox" name="preferences" value="volkenkunde"/>
-                                    Volkenkunde
-                                </label>
-                                </div>
-                            </fieldset>
+                            <Checkboxes
+                                label="Museumvoorkeuren"
+                                name="museumpreferences"
+                                register={register}
+                                checkboxes={museumPreferences}
+                            />
 
                             <InputField
                                 inputLabel="Gebruikersnaam wijzigen"
@@ -154,27 +174,26 @@ function ProfilePage() {
                                 inputId="username"
                                 inputType="text"
                                 validationRules={
-                                {
-                                    required: {
-                                        value: false,
+                                    {
+                                        required: {
+                                            value: false,
 
-                                    },
-                                    minLength: {
-                                        value: 3,
-                                        message:"Je nieuwe gebruikersnaam moet minimaal 3 tekens lang zijn."
-                                    },
-                                    maxLength: {
-                                        value: 20,
-                                        message: "Je moet minimaal 2 tekens lang zijn."
+                                        },
+                                        minLength: {
+                                            value: 3,
+                                            message: "Je nieuwe gebruikersnaam moet minimaal 3 tekens lang zijn."
+                                        },
+                                        maxLength: {
+                                            value: 20,
+                                            message: "Je moet minimaal 2 tekens lang zijn."
+                                        }
                                     }
                                 }
-                                }
 
-                                />
-
-                            <h2>Wachtwoord wijzigen:</h2>
+                            />
 
                             <div className="form-group">
+                                <h2>Wachtwoord wijzigen:</h2>
                                 <InputField
                                     inputLabel="Oud Wachtwoord"
                                     inputType="password"
@@ -185,7 +204,7 @@ function ProfilePage() {
                                     errors={errors}
                                     validationRules={{
                                         required: {
-                                            value: true,
+                                            value: false,
                                             message: "Het invoeren van een wachtwoord is verplicht.",
                                         },
                                         minLength: {
@@ -231,11 +250,19 @@ function ProfilePage() {
                             />
                         </div>
                         <aside className="profile-form-photo">
-                            <img src={temporaryProfileImage} alt="Huidige profielfoto"
+                            <img src={previewUrl}
+                                 alt="Profielfoto voorbeeld"
                                  className="avatar-preview"/>
-                            <div className="avatar-upload">
+
+                            <div className="avatar-upload form-field-group">
                                 <label htmlFor="avatar">Profielfoto</label>
-                                <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png"/>
+                                <input
+                                    id="avatar"
+                                    name="avatar"
+                                    type="file"
+                                    accept="image/jpeg,image/png"
+                                    onChange={handleAvatarChange}
+                                />
                                 <p className="hint">Foto eisen: JPG of PNG, max. 3 MB</p>
                             </div>
                         </aside>

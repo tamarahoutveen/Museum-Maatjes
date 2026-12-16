@@ -170,6 +170,7 @@ fieldset legend {
 .form-field-group input[type="email"],
 .form-field-group input[type="date"],
 .form-field-group input[type="time"],
+.form-field-group input[type="number"],
 .form-field-group textarea {
     border: 2px solid var(--main-white);
     outline: none;
@@ -222,6 +223,7 @@ fieldset label{
     gap: 10px;
     padding:10px 0;
 }
+/*radio buttons*/
 input[type="radio"] {
     appearance: none;
     -webkit-appearance: none;
@@ -255,12 +257,7 @@ input[type="radio"]:focus-visible {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
 }
-
-.preferences-options {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
+/*checkbox design*/
 input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
