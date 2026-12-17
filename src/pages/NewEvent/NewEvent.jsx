@@ -6,7 +6,7 @@ import Checkboxes from "../../components/Checkboxes/Checkboxes.jsx";
 import Button from "../../components/Button/Button.jsx";
 
 function NewEvent() {
-    const {register, handleSubmit, formState: {errors}} = useForm();
+    const {register, handleSubmit, getValues, formState: {errors}} = useForm();
 
     const agePreferences = [
         {id: 1, value: "16-20", label: "16 - 20 jaar"},
@@ -38,8 +38,24 @@ function NewEvent() {
                                 inputId="event-title"
                                 inputType="text"
                                 validationRules={{
-                                    required: true,
-                                    message: "Het invoeren van een titel is verplicht"
+                                    required: {
+                                        value: true,
+                                        message: "Het invoeren van een titel is verplicht.",
+                                    },
+                                    minLength: {
+                                        value: 10,
+                                        message: "De titel moet minimaal 10 tekens lang zijn.",
+                                    },
+                                    maxLength: {
+                                        value: 100,
+                                        message: "De titel mag maximaal 100 tekens lang zijn.",
+                                    },
+                                    validate: (value) => {
+                                        if (/<[^>]*>/.test(value)) {
+                                            return "HTML-tags zijn niet toegestaan in de titel.";
+                                        }
+                                        return true;
+                                    },
                                 }}
                             />
                             <InputField
@@ -51,7 +67,24 @@ function NewEvent() {
                                 placeholder=""
                                 inputId="event-date"
                                 validationRules={{
+                                    required: {
+                                        value: true,
+                                        message: "Het invullen van een datum is verplicht.",
+                                    },
+                                    validate: (value) => {
+                                        if (!value) return true;
+                                        const selectedDate = new Date(`${value}T00:00:00`);
+                                        const todayStart = new Date();
+                                        todayStart.setHours(0, 0, 0, 0);
 
+                                        if (Number.isNaN(selectedDate.getTime())) {
+                                            return "Vul een geldige datum in.";
+                                        }
+                                        if (selectedDate <= todayStart) {
+                                            return "De datum moet in de toekomst liggen.";
+                                        }
+                                        return true;
+                                    },
                                 }}
                                 />
                             <div className="form-group">
@@ -64,7 +97,10 @@ function NewEvent() {
                                 placeholder=""
                                 inputId="event-begintime"
                                 validationRules={{
-
+                                    required: {
+                                        value: true,
+                                        message: "Het invullen van een begintijd is verplicht.",
+                                    },
                                 }}
                                 />
                                 <InputField
@@ -76,7 +112,18 @@ function NewEvent() {
                                     placeholder=""
                                     inputId="event-endtime"
                                     validationRules={{
-
+                                        required: {
+                                            value: true,
+                                            message: "Het invullen van een eindtijd is verplicht.",
+                                        },
+                                        validate: (endTime) => {
+                                            const startTime = getValues("event-begintime");
+                                            if (!startTime || !endTime) return true;
+                                            if (endTime <= startTime) {
+                                                return "De eindtijd moet later zijn dan de begintijd.";
+                                            }
+                                            return true;
+                                        },
                                     }}
                                 />
                             </div>
@@ -85,16 +132,33 @@ function NewEvent() {
                                 register={register}
                                 errors={errors}
                                 inputName="participants"
-                                validationRules={{}}
                                 inputLabel="Aantal deelnemers"
                                 inputType="number"
                                 placeholder="3"
                                 inputId="participants"
+                                validationRules={{
+                                    required: {
+                                    value: true,
+                                    message: "Het aantal deelnemers is verplicht.",
+                                },
+                                    valueAsNumber: true,
+                                    min: {
+                                    value: 2,
+                                    message: "Er moeten minimaal 2 deelnemers zijn.",
+                                },
+                                    max: {
+                                    value: 20,
+                                    message: "Er mogen maximaal 20 deelnemers zijn.",
+                                },
+                                }}
+
                             />
                             <Checkboxes
                                 register={register}
                                 name="horeca"
                                 label="Horeca"
+                                errors={errors}
+                                validationRules={{}}
                                 checkboxes={[
                                     {
                                         id: 1,
@@ -102,6 +166,7 @@ function NewEvent() {
                                         label: "Inclusief bezoek aan horeca",
                                     }
                                 ]}
+
                             />
 
                         </div>
@@ -116,8 +181,10 @@ function NewEvent() {
                                 inputId="museum-name"
                                 inputType="text"
                                 validationRules={{
-                                    required: true,
-                                    message: "Het invoeren van een titel is verplicht"
+                                    required: {
+                                        value: true,
+                                        message: "Het kiezen van een museum is verplicht.",
+                                    },
                                 }}
 
                             />
@@ -125,6 +192,7 @@ function NewEvent() {
                                 register={register}
                                 label="Voorkeur geslacht"
                                 name="gender"
+                                errors={errors}
                                 radioButtons={[
                                     {
                                         id: 1,
@@ -148,12 +216,27 @@ function NewEvent() {
                                     },
 
                                 ]}
+                                validationRules={{
+                                    required: {
+                                        value: true,
+                                        message: "Maak een keuze voor voorkeur geslacht.",
+                                    },
+                                }}
                             />
                             <Checkboxes
                                 register={register}
                                 name="agepreferences"
                                 label="Voorkeur leeftijd"
                                 checkboxes={agePreferences}
+                                errors={errors}
+                                validationRules={{
+                                    validate: (value) => {
+                                        if (!Array.isArray(value) || value.length === 0) {
+                                            return "Selecteer minimaal één leeftijdsvoorkeur.";
+                                        }
+                                        return true;
+                                    },
+                                }}
                             />
                             <Button
                                 addShadow={false}

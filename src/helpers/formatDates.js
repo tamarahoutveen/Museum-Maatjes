@@ -11,3 +11,18 @@ export function formatShortDate(dateInput) {
         timeZone: "UTC",
     }).format(date);
 }
+export function formatLongDate(dateString) {
+    if (!dateString) return "";
+
+    const parsedDate = new Date(dateString);
+    if (Number.isNaN(parsedDate.getTime())) {
+        return dateString;
+    }
+
+    return parsedDate.toLocaleDateString("nl-NL", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+    });
+}

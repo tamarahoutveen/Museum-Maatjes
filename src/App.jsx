@@ -25,7 +25,9 @@ function App() {
     const isLoggedIn = true;
     const hasNewNotifications = false;
 
-    const isOverlayMenu = location.pathname === "/";
+    const isOverlayMenu =
+        location.pathname === "/" ||
+        location.pathname.startsWith("/museumoproep/");
 
     return (
         <>

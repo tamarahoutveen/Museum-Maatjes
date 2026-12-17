@@ -53,5 +53,27 @@
     "place" : "Amsterdam",
     "profilePhoto" : "dummy-portrait.jpg",
     "categoryPref" : [3]
+  },
+  {
+    "id": 6,
+    "username": "Kipje",
+    "email": "powerkip@live.nl",
+    "password": "wachtwoord5!#",
+    "age" : 18,
+    "gender" : "non-binair",
+    "place" : "Amsterdam",
+    "profilePhoto" : "dummy-portrait.jpg",
+    "categoryPref" : [3]
+  },
+  {
+    "id": 7,
+    "username": "Loempia",
+    "email": "powerkip@live.nl",
+    "password": "wachtwoord5!#",
+    "age" : 18,
+    "gender" : "non-binair",
+    "place" : "Amsterdam",
+    "profilePhoto" : "dummy-portrait.jpg",
+    "categoryPref" : [3]
   }
 ]

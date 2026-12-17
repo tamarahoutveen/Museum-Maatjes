@@ -13,9 +13,12 @@ function EventOverview() {
         error: false,
         loading: true,
     });
+    const [museumsById, setMuseumsById] = useState({});
 
     useEffect(() => {
-        async function fetchEvents() {
+        const controller = new AbortController();
+
+        async function fetchEventsAndMuseums() {
             setEventsList((prevEvents) => ({
                 ...prevEvents,
                 loading: true,
@@ -23,26 +26,35 @@ function EventOverview() {
             }));
 
             try {
+                const [eventsResponse, museumsResponse] = await Promise.all([
+                    axios.get('/data/events.json', { signal: controller.signal }),
+                    axios.get('/data/museums.json', { signal: controller.signal }),
+                ]);
 
-                const response = await axios.get('/data/events.json');
+                const museumMap = {};
+                if (Array.isArray(museumsResponse.data)) {
+                    museumsResponse.data.forEach((museum) => {
+                        museumMap[String(museum.id)] = museum;
+                    });
+                }
+
+                setMuseumsById(museumMap);
                 setEventsList({
-                    data: response.data,
+                    data: Array.isArray(eventsResponse.data) ? eventsResponse.data : [],
                     error: false,
                     loading: false,
                 });
-                console.log(response.data);
-
             } catch (e) {
-
+                if (axios.isCancel(e) || e?.name === "CanceledError" || e?.code === "ERR_CANCELED") {
+                    return;
+                }
                 console.log(e);
                 setEventsList((prevEvents) => ({
                     ...prevEvents,
                     error: true,
                     loading: false,
                 }));
-
-            }
-            finally {
+            } finally {
                 setEventsList((prevEvents) => ({
                     ...prevEvents,
                     loading: false,
@@ -50,14 +62,18 @@ function EventOverview() {
             }
         }
 
-        fetchEvents();
+        fetchEventsAndMuseums();
+
+        return function cleanup() {
+            controller.abort();
+        };
     }, []);
 
     return (
         <main>
             <section className="page-section museum-filters">
                 <div className="inner-container">
-                   <SearchField/>
+                    <SearchField />
                 </div>
             </section>
             <section className="page-section events-list">
@@ -66,6 +82,11 @@ function EventOverview() {
                     {eventsList.error && <p>Er ging iets mis bij het ophalen van de oproepjes.</p>}
                     {!eventsList.loading && !eventsList.error && (
                         eventsList.data.map((event) => {
+                            const matchedMuseum = museumsById[String(event.museumId)];
+                            const formattedMuseumLocation = matchedMuseum
+                                ? `${matchedMuseum.name}, ${matchedMuseum.location}`
+                                : "Locatie onbekend";
+
                             return (
                                 <MuseumCard
                                     key={event.id}
@@ -76,8 +97,8 @@ function EventOverview() {
                                     totalParticipants={event.currentParticipants}
                                     visitTitle={event.title}
                                     visitId={event.id}
-                                    museumLocation="Rijksmuseum van Oudheden, Leiden"
-                                    museumCategory={6}
+                                    museumLocation={formattedMuseumLocation}
+                                    museumCategory={matchedMuseum?.categoryId ?? null}
                                 />
                             );
                         })

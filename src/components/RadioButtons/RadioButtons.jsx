@@ -1,6 +1,6 @@
 import './RadioButtons.css'
 
-function RadioButtons({label, radioButtons, register, name}) {
+function RadioButtons({label, radioButtons, register, name, errors, validationRules}) {
     return (
         <fieldset>
             <legend>{label}</legend>
@@ -10,11 +10,12 @@ function RadioButtons({label, radioButtons, register, name}) {
                         type="radio"
                         value={radiobutton.value}
                         name={name}
-                        {...(register ? register(name) : {})}
+                        {...(register ? register(name, validationRules) : {})}
                     />
                     {radiobutton.label}
                 </label>
             ))}
+            {errors?.[name] && <p className="error-message">{errors[name].message}</p>}
         </fieldset>
     );
 }
