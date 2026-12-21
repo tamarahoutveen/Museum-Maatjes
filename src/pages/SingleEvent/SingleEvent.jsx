@@ -1,6 +1,6 @@
 import './SingleEvent.css';
 import {useEffect, useState} from "react";
-import {useParams, useNavigate} from "react-router-dom";
+import {useParams} from "react-router-dom";
 import axios from "axios";
 import {formatLongDate} from "../../helpers/formatDates.js";
 import Button from "../../components/Button/Button.jsx";
@@ -17,7 +17,6 @@ import {fetchMuseumIcon} from "../../helpers/fetchMuseumIcon.js";
 
 function SingleEvent() {
     const {oproepId} = useParams();
-    const navigate = useNavigate();
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
@@ -128,7 +127,8 @@ function SingleEvent() {
 
                             <img
                                 src={new URL(`../../assets/icons/${fetchMuseumIcon(museumData.categoryId)[0]}`, import.meta.url).href}
-                                className="event-museum-icon"/>
+                                className="event-museum-icon"
+                                alt="museum Icon"/>
                             <h1> {eventData.title}</h1>
 
                         </div>

@@ -146,6 +146,22 @@ main {
     flex-direction: column;
 }
 
+.museum-card-header-pink{
+    background: var(--color-variation1) !important;
+}
+.museum-card-header-blue{
+    background: var(--primary-color) !important;
+}
+.museum-card-header-green {
+    background: var(--secondary-color) !important;
+}
+.museum-card-header-yellow{
+    background: var(--accent-color) !important;
+}
+.museum-card-header-purple{
+    background: var(--color-variation2) !important;
+}
+
 /* ------------------------------- 4. Areas ----------------------------------- */
 
 /* --------------- 4.1 Forms ----------------------- */

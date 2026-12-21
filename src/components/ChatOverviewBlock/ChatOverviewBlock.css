@@ -1,0 +1,75 @@
+.chat-overview-block{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    background: var(--main-white);
+    border-radius: 10px;
+    position: relative;
+}
+.delete-chat-button{
+    display: block;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    filter: brightness(0) invert(1);
+    width:15px;
+    height:15px;
+}
+.chat-museum-category{
+    background: var(--primary-color);
+    flex-basis:160px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 10px 10px 0 0;
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+.chat-museum-icon{
+    filter: brightness(0) invert(1);
+    height: 60px;
+    width: auto;
+}
+.chat-museum-data h3{
+    margin:0;
+    font-size: 1.2rem;
+}
+.chat-museum-data{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding:30px;
+    gap: 10px;
+}
+.chat-event-date{
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: var(--secondary-text-color);
+}
+.chat-last-message-date{
+    font-size: 0.7rem;
+    font-style: italic;
+}
+.chat-last-message-name{
+    font-size: 0.9rem;
+}
+
+@media screen and (min-width: 768px){
+    .chat-overview-block{
+        flex-direction: row;
+    }
+    .chat-museum-category{
+        border-radius: 10px 0 0 10px;
+    }
+    .delete-chat-button{
+        top: 30px;
+        right: 30px;
+        filter: none;
+    }
+}

@@ -1,0 +1,13 @@
+.chat-header{
+    padding: 200px 0 60px 0;
+}
+.chat-header .inner-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+}
+.chat-header h1{
+    color: var(--main-white);
+}

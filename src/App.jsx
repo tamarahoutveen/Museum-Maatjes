@@ -18,6 +18,7 @@ import HomeDashboard from "./pages/HomeDashboard/HomeDashboard";
 import MainHeader from "./components/MainHeader/MainHeader.jsx";
 import MainFooter from "./components/MainFooter/MainFooter.jsx";
 import PageNotFound from "./pages/PageNotFound/PageNotFound.jsx";
+import ChatDetail from "./pages/ChatDetail/ChatDetail.jsx";
 
 function App() {
 
@@ -27,7 +28,8 @@ function App() {
 
     const isOverlayMenu =
         location.pathname === "/" ||
-        location.pathname.startsWith("/museumoproep/");
+        location.pathname.startsWith("/museumoproep/") ||
+        location.pathname.startsWith("/berichten/");
 
     return (
         <>
@@ -47,6 +49,7 @@ function App() {
                 <Route path="/notificaties" element={<Notifications/>}/>
                 <Route path="/agenda" element={<Agenda/>}/>
                 <Route path="/berichten" element={<ChatOverview/>}/>
+                <Route path="/berichten/:chatId" element={<ChatDetail/>}/>
                 <Route path="/contact" element={<Contact/>}/>
                 <Route path="/privacy" element={<PrivacyPolicy/>}/>
                 <Route path="/cookies" element={<Cookies/>}/>
